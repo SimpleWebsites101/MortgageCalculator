@@ -154,25 +154,12 @@ function groupByYear(schedule) {
 function calculate() {
   const price = clampToRange(parseNumber(els.principal.value), els.principalRange);
   const deposit = clampToRange(parseNumber(els.deposit.value), els.depositRange);
-  const loan = Math.max(price - deposit, 0);
   const annualRate = clampToRange(parseNumber(els.rate.value), els.rateRange);
   const years = clampToRange(parseNumber(els.term.value), els.termRange);
 
-  const monthlyRate = annualRate / 100 / 12;
-  const numPayments = years * 12;
-
-  let monthlyPayment;
-  if (monthlyRate === 0) {
-    monthlyPayment = loan / numPayments;
-  } else {
-    monthlyPayment = loan * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) /
-                      (Math.pow(1 + monthlyRate, numPayments) - 1);
-  }
-  if (!isFinite(monthlyPayment) || loan === 0) monthlyPayment = 0;
-
-  const totalRepaid = monthlyPayment * numPayments;
-  const totalInterest = totalRepaid - loan;
-  const ltv = price > 0 ? (loan / price) * 100 : 0;
+  // The repayment maths is shared with the homepage calculator — see calc-mortgage.js.
+  const { loan, monthlyRate, monthlyPayment, totalRepaid, totalInterest, ltv } =
+    MortgageCalc.repaymentSummary({ price, deposit, annualRate, years });
 
   els.monthlyPayment.textContent = gbpDecimal.format(monthlyPayment);
   els.totalRepaid.textContent = gbp.format(totalRepaid);

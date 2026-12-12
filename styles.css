@@ -3231,3 +3231,116 @@ table.comparison-table {
   flex-shrink: 0;
   color: var(--electric);
 }
+
+/* ============================================================
+   Homepage calculator (v1.2)
+   Brings the original .calculator panel back to the top of the
+   homepage. Scoped to .hub-page, so no other page is affected:
+   the panel is lined up with the homepage's 1160px column, and the
+   inputs go two-by-two on phones so the result stays close by.
+   ============================================================ */
+
+.hub-page .calculator {
+  width: calc(100% - 48px);
+  max-width: 1112px;
+  margin-top: 24px;
+  padding: 0;
+}
+
+.hub-page .calculator__inputs {
+  margin: 0;
+}
+
+.hub-page .result__figure {
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+
+.result__note {
+  margin: 20px 0 0;
+  color: var(--white-soft);
+  font-size: 0.9rem;
+}
+
+.calculator-links {
+  max-width: 1160px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+}
+
+.calculator-links__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.calculator-links .button {
+  min-height: 44px;
+}
+
+.hub-page .guide {
+  max-width: 1160px;
+}
+
+.hub-page .guide p,
+.hub-page .guide__list,
+.hub-page .guide__table {
+  max-width: 740px;
+}
+
+.hub-page .guide p + p {
+  margin-top: 12px;
+}
+
+.hub-page .guide__list {
+  margin-top: 12px;
+}
+
+.hub-page .guide + .resource-directory {
+  margin-top: 64px;
+}
+
+@media (max-width: 720px) {
+  .hub-page .calculator__inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hub-page .intro {
+    padding-top: 32px;
+  }
+
+  .hub-page .calculator {
+    width: calc(100% - 32px);
+  }
+
+  .calculator-links {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .calculator-links__list {
+    flex-direction: column;
+  }
+
+  .calculator-links .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .hub-page .calculator__inputs {
+    gap: 20px 12px;
+  }
+
+  .hub-page .field__control {
+    padding: 8px;
+  }
+}
